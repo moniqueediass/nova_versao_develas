@@ -7,8 +7,27 @@ admin.site.site_header = "Coordenação DevElas"
 admin.site.site_title = "Coordenação DevElas"
 admin.site.index_title = "Painel da coordenação"
 
-# As tabelas que a coordenação pode cuidar pelo painel
-admin.site.register(Area)
-admin.site.register(Empresa)
-admin.site.register(Vaga)
+
+@admin.register(Area)
+class AreaAdmin(admin.ModelAdmin):
+    search_fields = ["nome"]
+
+
+@admin.register(Empresa)
+class EmpresaAdmin(admin.ModelAdmin):
+    list_display = ["nome", "site"]
+    search_fields = ["nome"]
+
+
+@admin.register(Vaga)
+class VagaAdmin(admin.ModelAdmin):
+    list_display = ["titulo", "empresa", "modalidade", "nivel", "prazo", "aberta"]
+    list_filter = ["modalidade", "nivel", "area"]
+    search_fields = ["titulo", "empresa__nome", "skills"]
+    date_hierarchy = "prazo"
+
+    @admin.display(boolean=True, description="aberta")
+    def aberta(self, vaga):
+        return vaga.esta_aberta()
+
 

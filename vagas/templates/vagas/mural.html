@@ -52,7 +52,9 @@
                   <span class="badge text-bg-light border">{{ vaga.area }}</span>
                   <span class="badge text-bg-light border">{{ vaga.nivel }}</span>
                 </p>
-                <p class="small text-muted mb-1">{{ vaga.skills|join:" · " }}</p>
+                <p class="small text-muted mb-1">
+                  {{ vaga.lista_de_skills|join:" · " }}
+                </p>
                 {% if vaga.aberta %}
                   <p class="small mb-0">
                     Inscrições até {{ vaga.prazo|date:"d/m/Y" }}
@@ -75,3 +77,4 @@
     {% endif %}
   </div>
 {% endblock %}
+

@@ -34,3 +34,4 @@ class Command(BaseCommand):
                 novas += 1
                 print(f"  + {vaga}")
         print(f"Pronto: {novas} vaga(s) nova(s) no banco.")
+
