@@ -1,4 +1,5 @@
 from django.contrib import admin
+from django.contrib.auth import views as auth_views
 from django.urls import path
 
 from vagas import views
@@ -11,4 +12,9 @@ urlpatterns = [
     path("vagas/<int:vaga_id>/", views.detalhe, name="detalhe"),
     path("mentoras/", views.mentoras, name="mentoras"),
     path("contato/", views.contato, name="contato"),
+    path("entrar/", auth_views.LoginView.as_view(), name="entrar"),
+    path("sair/", auth_views.LogoutView.as_view(), name="sair"),
+    path("cadastro/", views.cadastro, name="cadastro"),
+    path("minha-area/", views.minha_area, name="minha_area"),
+    path("equipe/", views.equipe, name="equipe"),
 ]
