@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.utils.html import format_html
 
-from vagas.models import Area, Empresa, Mentora, Vaga
+from vagas.models import Area, Candidatura, Empresa, Mentora, Vaga
 
 # Textos do painel da coordenação
 admin.site.site_header = "Coordenação DevElas"
@@ -88,6 +88,14 @@ class MentoraAdmin(admin.ModelAdmin):
     def tirar_do_site(self, request, queryset):
         total = queryset.update(publicada=False)
         self.message_user(request, f"{total} mentora(s) fora do site.")
+
+
+@admin.register(Candidatura)
+class CandidaturaAdmin(admin.ModelAdmin):
+    list_display = ["candidata", "vaga", "enviada_em"]
+    list_filter = ["vaga"]
+    search_fields = ["candidata__username", "vaga__titulo"]
+
 
 
 
